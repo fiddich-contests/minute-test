@@ -96,12 +96,18 @@ async function remake(e) {
   else { e.target.disabled = false; e.target.textContent = T.remake; alert(body.error === 'busy' ? (ko ? '지금 AI가 바빠요. 잠시 뒤 다시 눌러 주세요.' : 'The AI is busy. Try again in a moment.') : (ko ? '다시 만들지 못했어요.' : 'Could not remake the test.')); }
 }
 
+// Breaks text into lines by words (Korean card text keeps words whole); splits a word only when it alone is too wide.
 function wrapLines(ctx, text, maxWidth) {
   const out = [];
   let line = '';
-  for (const ch of String(text)) {
-    if (ctx.measureText(line + ch).width > maxWidth && line) { out.push(line); line = ch.trim() ? ch : ''; }
-    else line += ch;
+  for (const word of String(text).split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word;
+    if (ctx.measureText(next).width <= maxWidth) { line = next; continue; }
+    if (line) out.push(line);
+    line = '';
+    for (const ch of word) {
+      if (ctx.measureText(line + ch).width > maxWidth && line) { out.push(line); line = ch; } else line += ch;
+    }
   }
   if (line) out.push(line);
   return out;
