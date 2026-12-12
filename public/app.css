@@ -20,6 +20,9 @@ h3 { font-size: 15px; margin: 18px 0 6px; color: var(--sub); }
 .make input:focus { outline: none; border-color: var(--red); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .chip { border: 1px solid var(--line); background: #FFFDFB; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.note { margin: 10px 0 0; color: var(--sub); font-size: 14px; }
+.progress { height: 8px; margin-top: 16px; background: #F3E9DF; border-radius: 999px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--red); border-radius: 999px; transition: width 1s linear; }
 .status { min-height: 1.5em; margin: 14px 0 0; color: var(--green); font-weight: 600; }
 .section { font-size: 17px; margin: 28px 0 10px; }
 .list { display: grid; gap: 8px; }
