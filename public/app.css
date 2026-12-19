@@ -36,8 +36,13 @@ h3 { font-size: 15px; margin: 18px 0 6px; color: var(--sub); }
 .options { display: grid; gap: 10px; }
 .opt { text-align: left; border: 1.5px solid var(--line); background: #FFFDFB; border-radius: 12px; padding: 14px; font: inherit; font-size: 16px; cursor: pointer; }
 .opt:hover { border-color: var(--red); }
-.result h1 { font-size: 32px; margin-top: 6px; }
-.tagline { color: var(--red); font-weight: 700; font-size: 18px; }
+.result { padding-top: 0; overflow: hidden; }
+.hero { margin: 0 -20px 18px; padding: 22px 20px 20px; color: #fff; }
+.hero h1 { font-size: 32px; margin: 4px 0 6px; }
+.hero-meta { margin: 0; font-size: 14px; opacity: 0.85; }
+.hero-tag { margin: 0; font-weight: 700; font-size: 18px; }
+.share-box { margin-top: 16px; background: #F8F2EB; border-radius: 12px; padding: 12px 14px; }
+.share-line { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
 .traits { margin: 0; padding-left: 18px; }
 .match { margin-top: 16px; }
 .row { display: flex; gap: 8px; margin-top: 16px; }
